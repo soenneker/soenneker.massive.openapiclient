@@ -40,5 +40,9 @@ namespace Soenneker.Massive.OpenApiClient.Models
         #pragma warning disable CS1591
         LinkExtractionFailed,
         #pragma warning restore CS1591
+        [EnumMember(Value = "deleted")]
+        #pragma warning disable CS1591
+        Deleted,
+        #pragma warning restore CS1591
     }
 }

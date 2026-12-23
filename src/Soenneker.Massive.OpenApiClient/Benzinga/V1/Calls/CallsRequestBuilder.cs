@@ -34,7 +34,7 @@ namespace Soenneker.Massive.OpenApiClient.Benzinga.V1.Calls
         {
         }
         /// <summary>
-        /// Earnings and conference calls from Benzinga, one row per call with its current details: title, company, fiscal period, schedule and status, kept current as Benzinga updates them.
+        /// Earnings and conference calls from Benzinga, one row per call with its current details: title, company, fiscal period, schedule and status, kept current as Benzinga updates them. A call that Benzinga deletes stays, with the status deleted.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Massive.OpenApiClient.Models.GetBenzingaV1Calls200Response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -59,7 +59,7 @@ namespace Soenneker.Massive.OpenApiClient.Benzinga.V1.Calls
             return await RequestAdapter.SendAsync<global::Soenneker.Massive.OpenApiClient.Models.GetBenzingaV1Calls200Response>(requestInfo, global::Soenneker.Massive.OpenApiClient.Models.GetBenzingaV1Calls200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Earnings and conference calls from Benzinga, one row per call with its current details: title, company, fiscal period, schedule and status, kept current as Benzinga updates them.
+        /// Earnings and conference calls from Benzinga, one row per call with its current details: title, company, fiscal period, schedule and status, kept current as Benzinga updates them. A call that Benzinga deletes stays, with the status deleted.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -87,7 +87,7 @@ namespace Soenneker.Massive.OpenApiClient.Benzinga.V1.Calls
             return new global::Soenneker.Massive.OpenApiClient.Benzinga.V1.Calls.CallsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Earnings and conference calls from Benzinga, one row per call with its current details: title, company, fiscal period, schedule and status, kept current as Benzinga updates them.
+        /// Earnings and conference calls from Benzinga, one row per call with its current details: title, company, fiscal period, schedule and status, kept current as Benzinga updates them. A call that Benzinga deletes stays, with the status deleted.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class CallsRequestBuilderGetQueryParameters 
@@ -340,7 +340,7 @@ namespace Soenneker.Massive.OpenApiClient.Benzinga.V1.Calls
             [QueryParameter("start_time%2Elte")]
             public string StartTimeLte { get; set; }
 #endif
-            /// <summary>The status of the call: scheduled (on the calendar, not started), started or in_progress (live capture running), live_completed (live capture done, full-recording transcript pending), completed (processing finished; the final transcript), failed (capture or processing failed), invalid (not a usable call, such as a bad stream or the wrong event) or link_extraction_failed (no stream link found on the webcast page). A status can change: failed and invalid can become completed when Benzinga processes the call again. Other values may appear if Benzinga adds a status.</summary>
+            /// <summary>The status of the call: scheduled (on the calendar, not started), started or in_progress (live capture running), live_completed (live capture done, full-recording transcript pending), completed (processing finished; the final transcript), failed (capture or processing failed), invalid (not a usable call, such as a bad stream or the wrong event), link_extraction_failed (no stream link found on the webcast page) or deleted (removed by Benzinga, which clears everything but the call ID and start time, so look for it by benzinga_call_id or status, not by ticker). A status can change: failed, invalid and deleted calls can become completed when Benzinga processes the call again. Other values may appear if Benzinga adds a status.</summary>
             [QueryParameter("status")]
             public global::Soenneker.Massive.OpenApiClient.Models.GetBenzingaV1CallsStatusParameter? Status { get; set; }
             /// <summary>Filter equal to any of the values. Multiple values can be specified by using a comma separated list.</summary>

@@ -909,7 +909,7 @@
         "tags": [
           "benzinga"
         ],
-        "description": "Earnings and conference calls from Benzinga, one row per call with its current details: title, company, fiscal period, schedule and status, kept current as Benzinga updates them.",
+        "description": "Earnings and conference calls from Benzinga, one row per call with its current details: title, company, fiscal period, schedule and status, kept current as Benzinga updates them. A call that Benzinga deletes stays, with the status deleted.",
         "operationId": "GetBenzingaV1Calls",
         "parameters": [
           {
@@ -1011,7 +1011,7 @@
           {
             "name": "status",
             "in": "query",
-            "description": "The status of the call: scheduled (on the calendar, not started), started or in_progress (live capture running), live_completed (live capture done, full-recording transcript pending), completed (processing finished; the final transcript), failed (capture or processing failed), invalid (not a usable call, such as a bad stream or the wrong event) or link_extraction_failed (no stream link found on the webcast page). A status can change: failed and invalid can become completed when Benzinga processes the call again. Other values may appear if Benzinga adds a status.",
+            "description": "The status of the call: scheduled (on the calendar, not started), started or in_progress (live capture running), live_completed (live capture done, full-recording transcript pending), completed (processing finished; the final transcript), failed (capture or processing failed), invalid (not a usable call, such as a bad stream or the wrong event), link_extraction_failed (no stream link found on the webcast page) or deleted (removed by Benzinga, which clears everything but the call ID and start time, so look for it by benzinga_call_id or status, not by ticker). A status can change: failed, invalid and deleted calls can become completed when Benzinga processes the call again. Other values may appear if Benzinga adds a status.",
             "schema": {
               "$ref": "#/components/schemas/GetBenzingaV1CallsStatusParameter"
             }
@@ -3281,7 +3281,7 @@
         "tags": [
           "benzinga"
         ],
-        "description": "Earnings and conference call transcripts from Benzinga, one row per transcript of each call\u0027s current version (live and final transcripts when both exist), with call details and confidence scores, kept current as Benzinga updates them.",
+        "description": "Earnings and conference call transcripts from Benzinga, one row per transcript of each call\u0027s current version (live and final transcripts when both exist), with call details, a summary of the call and confidence scores, kept current as Benzinga updates them.",
         "operationId": "GetBenzingaV1Transcripts",
         "parameters": [
           {
@@ -3431,7 +3431,7 @@
           {
             "name": "status",
             "in": "query",
-            "description": "The status of the call: scheduled (on the calendar, not started), started or in_progress (live capture running), live_completed (live capture done, full-recording transcript pending), completed (processing finished; the final transcript), failed (capture or processing failed), invalid (not a usable call, such as a bad stream or the wrong event) or link_extraction_failed (no stream link found on the webcast page). A status can change: failed and invalid can become completed when Benzinga processes the call again. Other values may appear if Benzinga adds a status.",
+            "description": "The status of the call: scheduled (on the calendar, not started), started or in_progress (live capture running), live_completed (live capture done, full-recording transcript pending), completed (processing finished; the final transcript), failed (capture or processing failed), invalid (not a usable call, such as a bad stream or the wrong event) or link_extraction_failed (no stream link found on the webcast page). A status can change: failed and invalid can become completed when Benzinga processes the call again. Other values may appear if Benzinga adds a status. A call that Benzinga deletes keeps its rows and last status here; /benzinga/v1/calls shows it as deleted.",
             "schema": {
               "$ref": "#/components/schemas/GetBenzingaV1TranscriptsStatusParameter"
             }
@@ -3688,6 +3688,8 @@
                       ],
                       "start_time": "2026-11-13T15:00:00Z",
                       "status": "completed",
+                      "summary": "Example Corp reported higher third quarter revenue, with growth in every region.\nThe company raised its full-year guidance.",
+                      "summary_sentiment": 0.8,
                       "ticker": "EXMP",
                       "transcript_text": "Good morning and welcome to the Example Corp third quarter call. Revenue grew in every region...",
                       "transcription_mode": "non_live",
@@ -34508,7 +34510,7 @@
           },
           "status": {
             "type": "string",
-            "description": "The status of the call: scheduled (on the calendar, not started), started or in_progress (live capture running), live_completed (live capture done, full-recording transcript pending), completed (processing finished; the final transcript), failed (capture or processing failed), invalid (not a usable call, such as a bad stream or the wrong event) or link_extraction_failed (no stream link found on the webcast page). A status can change: failed and invalid can become completed when Benzinga processes the call again. Other values may appear if Benzinga adds a status."
+            "description": "The status of the call: scheduled (on the calendar, not started), started or in_progress (live capture running), live_completed (live capture done, full-recording transcript pending), completed (processing finished; the final transcript), failed (capture or processing failed), invalid (not a usable call, such as a bad stream or the wrong event), link_extraction_failed (no stream link found on the webcast page) or deleted (removed by Benzinga, which clears everything but the call ID and start time, so look for it by benzinga_call_id or status, not by ticker). A status can change: failed, invalid and deleted calls can become completed when Benzinga processes the call again. Other values may appear if Benzinga adds a status."
           },
           "ticker": {
             "type": "string",
@@ -35098,7 +35100,7 @@
           },
           "confidence_score": {
             "type": "number",
-            "description": "The confidence score of the transcription, ranging from 0 to 1.",
+            "description": "The confidence score of the transcription, ranging from 0 to 1. Benzinga sets it once the transcript is finished; 0 means it has not been measured.",
             "format": "double"
           },
           "created": {
@@ -35160,7 +35162,16 @@
           },
           "status": {
             "type": "string",
-            "description": "The status of the call: scheduled (on the calendar, not started), started or in_progress (live capture running), live_completed (live capture done, full-recording transcript pending), completed (processing finished; the final transcript), failed (capture or processing failed), invalid (not a usable call, such as a bad stream or the wrong event) or link_extraction_failed (no stream link found on the webcast page). A status can change: failed and invalid can become completed when Benzinga processes the call again. Other values may appear if Benzinga adds a status."
+            "description": "The status of the call: scheduled (on the calendar, not started), started or in_progress (live capture running), live_completed (live capture done, full-recording transcript pending), completed (processing finished; the final transcript), failed (capture or processing failed), invalid (not a usable call, such as a bad stream or the wrong event) or link_extraction_failed (no stream link found on the webcast page). A status can change: failed and invalid can become completed when Benzinga processes the call again. Other values may appear if Benzinga adds a status. A call that Benzinga deletes keeps its rows and last status here; /benzinga/v1/calls shows it as deleted."
+          },
+          "summary": {
+            "type": "string",
+            "description": "Benzinga\u0027s summary of the call, as plain text, or null when it has none. It covers the whole call, not one transcript."
+          },
+          "summary_sentiment": {
+            "type": "number",
+            "description": "The sentiment score Benzinga gives the call\u0027s summary, or null when it has none.",
+            "format": "double"
           },
           "ticker": {
             "type": "string",
@@ -37093,7 +37104,6 @@
         "required": [
           "ticker",
           "contract_type",
-          "expiration_date",
           "strike_price",
           "date",
           "volume",
@@ -51896,7 +51906,8 @@
           "completed",
           "failed",
           "invalid",
-          "link_extraction_failed"
+          "link_extraction_failed",
+          "deleted"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -51934,6 +51945,10 @@
             {
               "value": "link_extraction_failed",
               "name": "LinkExtractionFailed"
+            },
+            {
+              "value": "deleted",
+              "name": "Deleted"
             }
           ]
         }
@@ -51947,7 +51962,8 @@
           "completed",
           "failed",
           "invalid",
-          "link_extraction_failed"
+          "link_extraction_failed",
+          "deleted"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -51985,6 +52001,10 @@
             {
               "value": "link_extraction_failed",
               "name": "LinkExtractionFailed"
+            },
+            {
+              "value": "deleted",
+              "name": "Deleted"
             }
           ]
         }

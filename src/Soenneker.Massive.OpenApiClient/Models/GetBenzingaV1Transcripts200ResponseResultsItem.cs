@@ -53,6 +53,10 @@ namespace Soenneker.Massive.OpenApiClient.Models
             else if (parseNode.GetChildNode("start_time") is { } nullNodeStartTime && nullNodeStartTime.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) StartTime = null;
             if (parseNode.GetChildNode("status") is null) { _explicitNullValueStatus = default!; _explicitNullProperties?.Remove("status"); }
             else if (parseNode.GetChildNode("status") is { } nullNodeStatus && nullNodeStatus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Status = null;
+            if (parseNode.GetChildNode("summary") is null) { _explicitNullValueSummary = default!; _explicitNullProperties?.Remove("summary"); }
+            else if (parseNode.GetChildNode("summary") is { } nullNodeSummary && nullNodeSummary.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Summary = null;
+            if (parseNode.GetChildNode("summary_sentiment") is null) { _explicitNullValueSummarySentiment = default!; _explicitNullProperties?.Remove("summary_sentiment"); }
+            else if (parseNode.GetChildNode("summary_sentiment") is { } nullNodeSummarySentiment && nullNodeSummarySentiment.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SummarySentiment = null;
             if (parseNode.GetChildNode("ticker") is null) { _explicitNullValueTicker = default!; _explicitNullProperties?.Remove("ticker"); }
             else if (parseNode.GetChildNode("ticker") is { } nullNodeTicker && nullNodeTicker.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Ticker = null;
             if (parseNode.GetChildNode("transcription_mode") is null) { _explicitNullValueTranscriptionMode = default!; _explicitNullProperties?.Remove("transcription_mode"); }
@@ -105,7 +109,7 @@ namespace Soenneker.Massive.OpenApiClient.Models
         public string CompanyName { get => _explicitNullValueCompanyName; set { _explicitNullValueCompanyName = value; AdditionalData?.Remove("company_name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("company_name"); else _explicitNullProperties?.Remove("company_name"); } }
         private string _explicitNullValueCompanyName = default!;
 #endif
-        /// <summary>The confidence score of the transcription, ranging from 0 to 1.</summary>
+        /// <summary>The confidence score of the transcription, ranging from 0 to 1. Benzinga sets it once the transcript is finished; 0 means it has not been measured.</summary>
         public double? ConfidenceScore { get => _explicitNullValueConfidenceScore; set { _explicitNullValueConfidenceScore = value; AdditionalData?.Remove("confidence_score"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("confidence_score"); else _explicitNullProperties?.Remove("confidence_score"); } }
         private double? _explicitNullValueConfidenceScore = default!;
         /// <summary>The timestamp (formatted as an ISO 8601 timestamp) when Benzinga created the call record.</summary>
@@ -186,7 +190,7 @@ namespace Soenneker.Massive.OpenApiClient.Models
         /// <summary>The timestamp (formatted as an ISO 8601 timestamp) when the conference call starts or started, as Benzinga reports it; a future time for a scheduled call.</summary>
         public DateTimeOffset? StartTime { get => _explicitNullValueStartTime; set { _explicitNullValueStartTime = value; AdditionalData?.Remove("start_time"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("start_time"); else _explicitNullProperties?.Remove("start_time"); } }
         private DateTimeOffset? _explicitNullValueStartTime = default!;
-        /// <summary>The status of the call: scheduled (on the calendar, not started), started or in_progress (live capture running), live_completed (live capture done, full-recording transcript pending), completed (processing finished; the final transcript), failed (capture or processing failed), invalid (not a usable call, such as a bad stream or the wrong event) or link_extraction_failed (no stream link found on the webcast page). A status can change: failed and invalid can become completed when Benzinga processes the call again. Other values may appear if Benzinga adds a status.</summary>
+        /// <summary>The status of the call: scheduled (on the calendar, not started), started or in_progress (live capture running), live_completed (live capture done, full-recording transcript pending), completed (processing finished; the final transcript), failed (capture or processing failed), invalid (not a usable call, such as a bad stream or the wrong event) or link_extraction_failed (no stream link found on the webcast page). A status can change: failed and invalid can become completed when Benzinga processes the call again. Other values may appear if Benzinga adds a status. A call that Benzinga deletes keeps its rows and last status here; /benzinga/v1/calls shows it as deleted.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Status { get => _explicitNullValueStatus; set { _explicitNullValueStatus = value; AdditionalData?.Remove("status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status"); else _explicitNullProperties?.Remove("status"); } }
@@ -196,6 +200,19 @@ namespace Soenneker.Massive.OpenApiClient.Models
         public string Status { get => _explicitNullValueStatus; set { _explicitNullValueStatus = value; AdditionalData?.Remove("status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status"); else _explicitNullProperties?.Remove("status"); } }
         private string _explicitNullValueStatus = default!;
 #endif
+        /// <summary>Benzinga&apos;s summary of the call, as plain text, or null when it has none. It covers the whole call, not one transcript.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Summary { get => _explicitNullValueSummary; set { _explicitNullValueSummary = value; AdditionalData?.Remove("summary"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("summary"); else _explicitNullProperties?.Remove("summary"); } }
+        private string? _explicitNullValueSummary = default!;
+#nullable restore
+#else
+        public string Summary { get => _explicitNullValueSummary; set { _explicitNullValueSummary = value; AdditionalData?.Remove("summary"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("summary"); else _explicitNullProperties?.Remove("summary"); } }
+        private string _explicitNullValueSummary = default!;
+#endif
+        /// <summary>The sentiment score Benzinga gives the call&apos;s summary, or null when it has none.</summary>
+        public double? SummarySentiment { get => _explicitNullValueSummarySentiment; set { _explicitNullValueSummarySentiment = value; AdditionalData?.Remove("summary_sentiment"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("summary_sentiment"); else _explicitNullProperties?.Remove("summary_sentiment"); } }
+        private double? _explicitNullValueSummarySentiment = default!;
         /// <summary>The stock ticker symbol for the company associated with the conference call.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -259,7 +276,7 @@ namespace Soenneker.Massive.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(22)
+            return new Dictionary<string, Action<IParseNode>>(24)
             {
                 { "benzinga_call_id", n => { BenzingaCallId = n.GetStringValue(); } },
                 { "benzinga_transcript_id", n => { BenzingaTranscriptId = n.GetStringValue(); } },
@@ -279,6 +296,8 @@ namespace Soenneker.Massive.OpenApiClient.Models
                 { "segments", n => { Segments = n.GetCollectionOfObjectValues<global::Soenneker.Massive.OpenApiClient.Models.GetBenzingaV1Transcripts200ResponseResultsItemSegmentsItem>(global::Soenneker.Massive.OpenApiClient.Models.GetBenzingaV1Transcripts200ResponseResultsItemSegmentsItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "start_time", n => { StartTime = n.GetDateTimeOffsetValue(); } },
                 { "status", n => { Status = n.GetStringValue(); } },
+                { "summary", n => { Summary = n.GetStringValue(); } },
+                { "summary_sentiment", n => { SummarySentiment = n.GetDoubleValue(); } },
                 { "ticker", n => { Ticker = n.GetStringValue(); } },
                 { "transcript_text", n => { TranscriptText = n.GetStringValue(); } },
                 { "transcription_mode", n => { TranscriptionMode = n.GetStringValue(); } },
@@ -310,6 +329,8 @@ namespace Soenneker.Massive.OpenApiClient.Models
             writer.WriteCollectionOfObjectValues<global::Soenneker.Massive.OpenApiClient.Models.GetBenzingaV1Transcripts200ResponseResultsItemSegmentsItem>("segments", Segments);
             writer.WriteDateTimeOffsetValue("start_time", StartTime);
             writer.WriteStringValue("status", Status);
+            writer.WriteStringValue("summary", Summary);
+            writer.WriteDoubleValue("summary_sentiment", SummarySentiment);
             writer.WriteStringValue("ticker", Ticker);
             writer.WriteStringValue("transcription_mode", TranscriptionMode);
             writer.WriteStringValue("transcript_text", TranscriptText);

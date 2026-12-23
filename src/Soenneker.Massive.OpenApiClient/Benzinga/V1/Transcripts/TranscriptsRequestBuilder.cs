@@ -34,7 +34,7 @@ namespace Soenneker.Massive.OpenApiClient.Benzinga.V1.Transcripts
         {
         }
         /// <summary>
-        /// Earnings and conference call transcripts from Benzinga, one row per transcript of each call&apos;s current version (live and final transcripts when both exist), with call details and confidence scores, kept current as Benzinga updates them.
+        /// Earnings and conference call transcripts from Benzinga, one row per transcript of each call&apos;s current version (live and final transcripts when both exist), with call details, a summary of the call and confidence scores, kept current as Benzinga updates them.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Massive.OpenApiClient.Models.GetBenzingaV1Transcripts200Response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -59,7 +59,7 @@ namespace Soenneker.Massive.OpenApiClient.Benzinga.V1.Transcripts
             return await RequestAdapter.SendAsync<global::Soenneker.Massive.OpenApiClient.Models.GetBenzingaV1Transcripts200Response>(requestInfo, global::Soenneker.Massive.OpenApiClient.Models.GetBenzingaV1Transcripts200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Earnings and conference call transcripts from Benzinga, one row per transcript of each call&apos;s current version (live and final transcripts when both exist), with call details and confidence scores, kept current as Benzinga updates them.
+        /// Earnings and conference call transcripts from Benzinga, one row per transcript of each call&apos;s current version (live and final transcripts when both exist), with call details, a summary of the call and confidence scores, kept current as Benzinga updates them.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -87,7 +87,7 @@ namespace Soenneker.Massive.OpenApiClient.Benzinga.V1.Transcripts
             return new global::Soenneker.Massive.OpenApiClient.Benzinga.V1.Transcripts.TranscriptsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Earnings and conference call transcripts from Benzinga, one row per transcript of each call&apos;s current version (live and final transcripts when both exist), with call details and confidence scores, kept current as Benzinga updates them.
+        /// Earnings and conference call transcripts from Benzinga, one row per transcript of each call&apos;s current version (live and final transcripts when both exist), with call details, a summary of the call and confidence scores, kept current as Benzinga updates them.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class TranscriptsRequestBuilderGetQueryParameters 
@@ -340,7 +340,7 @@ namespace Soenneker.Massive.OpenApiClient.Benzinga.V1.Transcripts
             [QueryParameter("start_time%2Elte")]
             public string StartTimeLte { get; set; }
 #endif
-            /// <summary>The status of the call: scheduled (on the calendar, not started), started or in_progress (live capture running), live_completed (live capture done, full-recording transcript pending), completed (processing finished; the final transcript), failed (capture or processing failed), invalid (not a usable call, such as a bad stream or the wrong event) or link_extraction_failed (no stream link found on the webcast page). A status can change: failed and invalid can become completed when Benzinga processes the call again. Other values may appear if Benzinga adds a status.</summary>
+            /// <summary>The status of the call: scheduled (on the calendar, not started), started or in_progress (live capture running), live_completed (live capture done, full-recording transcript pending), completed (processing finished; the final transcript), failed (capture or processing failed), invalid (not a usable call, such as a bad stream or the wrong event) or link_extraction_failed (no stream link found on the webcast page). A status can change: failed and invalid can become completed when Benzinga processes the call again. Other values may appear if Benzinga adds a status. A call that Benzinga deletes keeps its rows and last status here; /benzinga/v1/calls shows it as deleted.</summary>
             [QueryParameter("status")]
             public global::Soenneker.Massive.OpenApiClient.Models.GetBenzingaV1TranscriptsStatusParameter? Status { get; set; }
             /// <summary>Filter equal to any of the values. Multiple values can be specified by using a comma separated list.</summary>
